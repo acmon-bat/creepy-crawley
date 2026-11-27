@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1.0",
+  "tool": {
+    "name": "creepy-crawley",
+    "version": "0.1.0"
+  },
+  "visit": {
+    "requested_url": "http://127.0.0.1:36289/redirect-metadata",
+    "final_url": null,
+    "title": null,
+    "http_status": null,
+    "started_at": "2026-11-25T17:50:45.023Z",
+    "navigation_duration_ms": 12,
+    "outcome": "blocked",
+    "browser": {
+      "name": "chromium",
+      "version": "157.0.8103.78",
+      "headless": true
+    },
+    "wait_until": "networkidle",
+    "timeout_ms": 30000,
+    "error": {
+      "type": "blocked",
+      "message": "Network guard refused http://169.254.169.254/latest/meta-data/ (link_local_address)"
+    },
+    "blocked_requests": [
+      {
+        "target": "169.254.169.254:80",
+        "reason": "link_local_address",
+        "method": "GET"
+      }
+    ]
+  },
+  "observations": [],
+  "findings": []
+}

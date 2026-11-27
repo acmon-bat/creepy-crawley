@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Private Subresources</title></head>
+<body>
+<!-- These destinations must be refused by the network guard. -->
+<img src="http://10.255.255.1/pixel.gif" alt="">
+<script>fetch("http://192.168.0.1/beacon").catch(() => {});</script>
+</body>
+</html>

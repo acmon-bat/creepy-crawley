@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    env:
+      # Fail (rather than skip) browser integration tests if Chromium cannot start.
+      CREEPY_CRAWLEY_REQUIRE_BROWSER: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            .github/ci-constraints.txt
+
+      # Playwright is pinned (CC-08) so CI tests the maintainer-validated bundled Chromium
+      # build. The pin must be installed before Chromium is downloaded,
+      # because each Playwright release downloads its own browser build.
+      - name: Install package (Playwright pinned by .github/ci-constraints.txt)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c .github/ci-constraints.txt -e ".[dev]"
+
+      - name: Install Chromium for the pinned Playwright
+        run: python -m playwright install --with-deps chromium
+
+      - name: Record and enforce tool versions (Python, Playwright, Chromium)
+        env:
+          EXPECTED_PYTHON: ${{ matrix.python-version }}
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import importlib.metadata, os, platform, re, sys
+          from playwright.sync_api import sync_playwright
+          constraints = open(".github/ci-constraints.txt").read()
+          expected = {
+              "Python": os.environ["EXPECTED_PYTHON"],
+              "Playwright": re.search(r"^playwright==(\S+)$", constraints, re.M).group(1),
+              "Chromium": re.search(r"^# expected-chromium: (\S+)$", constraints, re.M).group(1),
+          }
+          with sync_playwright() as p:  # the browser actually installed for this Playwright
+              browser = p.chromium.launch()
+              chromium = browser.version
+              browser.close()
+          actual = {
+              "Python": platform.python_version(),
+              "Playwright": importlib.metadata.version("playwright"),
+              "Chromium": chromium,
+          }
+          problems = []
+          for name in ("Python", "Playwright", "Chromium"):
+              want, got = expected[name], actual[name]
+              # Python: the matrix gives major.minor; the others must match exactly.
+              ok = got.startswith(want + ".") if name == "Python" else got == want
+              print(f"- {name} {got} (expected {want}{'.x' if name == 'Python' else ''}): {'OK' if ok else 'MISMATCH'}")
+              if not ok:
+                  where = "the workflow's Python matrix" if name == "Python" else ".github/ci-constraints.txt"
+                  problems.append(f"{name} {got} does not match expected {want} (set in {where})")
+          if problems:
+              sys.exit("Version check failed: " + "; ".join(problems)
+                       + ". Change versions deliberately and re-validate before updating expectations.")
+          PY
+
+      - name: Run tests (unit + local browser integration; no public internet)
+        run: python -m pytest -v -rs
+
+      - name: Check packaging (build wheel, install it in a clean venv, run the CLI)
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m venv /tmp/wheel-venv
+          /tmp/wheel-venv/bin/pip install -c .github/ci-constraints.txt dist/creepy_crawley-*.whl
+          /tmp/wheel-venv/bin/creepy-crawley --version
+          # Rejected before any browser launch: exit code 2 is the expected result.
+          set +e; /tmp/wheel-venv/bin/creepy-crawley http://169.254.169.254/; code=$?; set -e
+          test "$code" -eq 2

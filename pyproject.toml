@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creepy-crawley"
+dynamic = ["version"]
+description = "Open-source web and email tracking measurement toolkit for privacy research."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Creepy Crawley contributors" }]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+]
+dependencies = [
+    "playwright>=1.49,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+creepy-crawley = "creepy_crawley.cli:main"
+
+[project.urls]
+Repository = "https://github.com/acmon-bat/creepy-crawley"
+
+[tool.setuptools.dynamic]
+version = { attr = "creepy_crawley.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m \"not network\""
+markers = [
+    "browser: requires a working Playwright Chromium installation (local pages only)",
+    "network: requires access to the public internet; deselected by default",
+]

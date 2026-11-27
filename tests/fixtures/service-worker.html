@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>pending</title></head>
+<body>
+<script>
+  // Reports whether a service worker registration actually exists afterwards.
+  // (Playwright's "block" mode replaces register() with a stub that resolves.)
+  async function probe() {
+    if (!("serviceWorker" in navigator)) return "sw-unsupported";
+    try { await navigator.serviceWorker.register("/sw.js"); } catch (e) { return "sw-blocked"; }
+    await new Promise((r) => setTimeout(r, 200));
+    const regs = await navigator.serviceWorker.getRegistrations();
+    return regs.length ? "sw-registered" : "sw-blocked";
+  }
+  probe().then((t) => { document.title = t; });
+</script>
+</body>
+</html>

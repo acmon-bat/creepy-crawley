@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Subresource Errors</title></head>
+<body>
+<!-- Subresource statuses must never be reported as the page's http_status. -->
+<img src="/status/500" alt="">
+<script>fetch("/status/404").catch(() => {});</script>
+</body>
+</html>

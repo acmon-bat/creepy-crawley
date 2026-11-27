@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "tool": {
+    "name": "creepy-crawley",
+    "version": "0.1.0"
+  },
+  "visit": {
+    "requested_url": "http://127.0.0.1:36289/subresource-private.html",
+    "final_url": "http://127.0.0.1:36289/subresource-private.html",
+    "title": "Private Subresources",
+    "http_status": 200,
+    "started_at": "2026-11-25T17:50:43.718Z",
+    "navigation_duration_ms": 524,
+    "outcome": "success",
+    "browser": {
+      "name": "chromium",
+      "version": "157.0.8103.78",
+      "headless": true
+    },
+    "wait_until": "networkidle",
+    "timeout_ms": 30000,
+    "error": null,
+    "blocked_requests": [
+      {
+        "target": "10.255.255.1:80",
+        "reason": "private_address",
+        "method": "GET"
+      },
+      {
+        "target": "192.168.0.1:80",
+        "reason": "private_address",
+        "method": "GET"
+      }
+    ]
+  },
+  "observations": [],
+  "findings": []
+}

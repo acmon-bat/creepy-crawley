@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Playwright / browser artefacts (never commit browser binaries)
+.playwright/
+ms-playwright/
+test-results/
+playwright-report/
+*.trace.zip
+
+# Crawl outputs may contain sensitive data: keep the directory, not its contents
+output/*
+!output/.gitkeep
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

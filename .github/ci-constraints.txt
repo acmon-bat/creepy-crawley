@@ -1,0 +1,10 @@
+# Pins used by CI and scripts/setup-dev.sh so tests run against the maintainer-validated
+# bundled browser build:
+#   Playwright 1.63.0  ->  Chromium 153.0.8010.12 (Playwright browser build 1243)
+# End users installing the package get the wider range in pyproject.toml.
+# To upgrade: change the pin AND the expected Chromium version below, re-run the full test
+# suite and the security probes, and update README.md and docs/threat-model.md.
+#
+# CI checks that the browser it actually launches reports exactly this version:
+# expected-chromium: 153.0.8010.12
+playwright==1.63.0

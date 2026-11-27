@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Private WebSocket</title></head>
+<body>
+<script>
+  try { new WebSocket("ws://10.255.255.1/socket"); } catch (e) {}
+  try { new WebSocket("wss://172.16.0.1/socket"); } catch (e) {}
+</script>
+</body>
+</html>
