@@ -290,7 +290,7 @@ Development evidence reported Chromium 157.0.8103.78. Maintainer validation
 identified that the pinned Playwright distribution actually installs Chromium
 153.0.8010.12. The CI expectation was corrected accordingly; historical
 examples and experiments retain their recorded browser version. GitHub Actions
-validation remains outstanding. These results do not establish comprehensive
+validation has passed on both Python matrix versions. These results do not establish comprehensive
 network isolation.
 
 ## Project layout

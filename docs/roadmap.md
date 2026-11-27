@@ -5,7 +5,7 @@ delivered together. Each milestone is complete only when it is tested and docume
 
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Project foundation and first Playwright crawler | ✅ Complete; v0.1.0 release pending maintainer sign-off |
+| 1 | Project foundation and first Playwright crawler | ✅ Complete; v0.1.0 validated and approved by the maintainer |
 | 2 | HTTP request, response and redirect collection | Planned |
 | 3 | Cookie collection and structured evidence storage | Planned |
 | 4 | First-party/third-party classification and multi-site crawling | Planned |
